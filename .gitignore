@@ -1,3 +1,7 @@
 .idea/
-Simple3DViewer/cgvsu.iml
-Simple3DViewer/target/
+*.iml
+out/
+
+target/
+
+*.class
