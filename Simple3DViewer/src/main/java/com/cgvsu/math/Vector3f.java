@@ -2,7 +2,9 @@ package com.cgvsu.math;
 
 // Это заготовка для собственной библиотеки для работы с линейной алгеброй
 public class Vector3f {
+    public float x, y, z;
     private static final float eps = 1e-7f;
+
     public Vector3f(float x, float y, float z) {
         this.x = x;
         this.y = y;
@@ -36,5 +38,24 @@ public class Vector3f {
         }
         return new Vector3f(x / sc, y / sc, z / sc);
     }
-    public float x, y, z;
+
+    public Vector3f normalize(){
+        float len = length();
+        if (len < eps){
+            throw new ArithmeticException("Division by very small argument");
+        }
+        return divide(len);
+    }
+
+    public float dot(Vector3f other){
+        return x * other.x + y * other.y + z * other.z;
+    }
+
+    public Vector3f cross(Vector3f other){
+        return new Vector3f(
+                y * other.z - z * other.y,
+                z * other.x - x * other.z,
+                x * other.y - y * other.x
+        );
+    }
 }
